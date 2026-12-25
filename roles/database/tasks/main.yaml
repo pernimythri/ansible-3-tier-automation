@@ -1,0 +1,5 @@
+- name : Install MYSQL server
+  become : true
+  ansible.builtin.dnf :
+    name : mariadb105-server
+    state : present

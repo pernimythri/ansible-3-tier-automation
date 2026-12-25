@@ -1,4 +1,5 @@
 - name : Install nginx
+  become : true
   ansible.builtin.dnf : 
     name : nginx
     state : present

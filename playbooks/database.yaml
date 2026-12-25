@@ -1,0 +1,6 @@
+- name : Configure Database
+  become : true
+  hosts : _ansible_prod_database
+
+  roles:
+    - database
