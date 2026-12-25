@@ -1,5 +1,11 @@
 - name : Install MYSQL server
   become : true
   ansible.builtin.dnf :
-    name : mariadb105-server
+    name : mariadb105-server # package name
     state : present
+
+-  name: Start and enable MYSQL
+   ansible.builtin.service :
+     name : mariadb # linux server name
+     state : started
+     enabled : true
