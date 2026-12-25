@@ -1,0 +1,11 @@
+# Ansible retry files
+*.retry
+
+# Sensitive data
+secrets.yaml
+
+# SSH Private key files
+*.pem
+
+# Ansible Vault passwords
+vault-password.*
