@@ -1,0 +1,6 @@
+- name : Configure Frontend
+  hosts : _ansible_prod_frontend
+  become : true
+
+  roles :
+  - frontend
