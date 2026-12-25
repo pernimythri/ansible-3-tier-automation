@@ -1,0 +1,6 @@
+- name : Configure Backend
+  become : true
+  hosts : _ansible_prod_backend
+
+  roles :
+  - backend
