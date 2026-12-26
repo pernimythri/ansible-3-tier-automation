@@ -18,6 +18,13 @@
     line: 'bind-address=0.0.0.0'
   notify: Restart MariaDB
 
+
+- name: Install Python pip
+  become: true
+  ansible.builtin.dnf:
+    name: python3-pip
+    state: present
+
 # we installed community.mysql ansible tool in control node 
 # It has modules which are used to create database, database users
 # community.mysql needed python database driver which is pymysql to communicate with mariadb
