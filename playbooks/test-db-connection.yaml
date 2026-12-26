@@ -1,0 +1,17 @@
+- name: Test Backend Database Connection
+  hosts: _ansible_prod_backend
+  become: true
+
+  vars_files:
+    - ../inventory/group_vars/_ansible_prod_database/vault.yaml
+
+  tasks:
+    - name: Test MariaDB authentication
+      community.mysql.mysql_query:
+        login_host: 10.0.2.47
+        login_port: 3306
+        login_user: "{{ db_app_user }}"
+        login_password: "{{ db_app_password }}"
+        login_db: myapp_db
+        query: SELECT 1;
+      no_log: true
