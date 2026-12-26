@@ -9,3 +9,11 @@
      name : mariadb # linux server name
      state : started
      enabled : true
+
+- name: Allow remote connections
+  become: true
+  ansible.builtin.lineinfile:
+    path: /etc/my.cnf.d/mariadb-server.cnf
+    regexp: '^#?bind-address='
+    line: 'bind-address=0.0.0.0'
+  notify: Restart MariaDB
