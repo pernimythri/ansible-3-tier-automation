@@ -2,7 +2,7 @@
   become : true
   ansible.builtin.dnf :
     name : mariadb105-server # package name
-    state : absent
+    state : present
 
 -  name: Start and enable MYSQL
    ansible.builtin.service :
