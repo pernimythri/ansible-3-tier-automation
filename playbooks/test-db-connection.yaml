@@ -14,4 +14,4 @@
         login_password: "{{ db_app_password }}"
         login_db: myapp_db
         query: SELECT 1;
-      no_log: true
+      
