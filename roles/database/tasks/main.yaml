@@ -17,3 +17,12 @@
     regexp: '^#?bind-address='
     line: 'bind-address=0.0.0.0'
   notify: Restart MariaDB
+
+# we installed community.mysql ansible tool in control node 
+# It has modules which are used to create database, database users
+# community.mysql needed python database driver which is pymysql to communicate with mariadb
+- name: Install PyMySQL   
+  become: true
+  ansible.builtin.dnf:
+    name: python3-PyMySQL
+    state: present
