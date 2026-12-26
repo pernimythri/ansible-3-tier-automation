@@ -34,3 +34,10 @@
     name: PyMySQL
     state: present
     executable: pip3
+
+- name: Create application database
+  become: true
+  community.mysql.mysql_db:
+    name: myapp_db
+    state: present
+    login_unix_socket: /var/lib/mysql/mysql.sock
