@@ -41,3 +41,16 @@
     name: myapp_db
     state: present
     login_unix_socket: /var/lib/mysql/mysql.sock
+
+
+- name: Create application database user
+  become: true
+  community.mysql.mysql_user:
+    name: "{{ db_app_user }}"
+    password: "{{ db_app_password }}"
+    host: "10.0.2.134"
+    priv: "myapp_db.*:ALL"  # Allowing all permissions to do anything like create delete in myapp_db
+    state: present
+    login_unix_socket: /var/lib/mysql/mysql.sock
+
+    
