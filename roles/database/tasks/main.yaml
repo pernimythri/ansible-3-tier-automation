@@ -18,7 +18,7 @@
     line: 'bind-address=0.0.0.0'
   notify: Restart MariaDB
 
-
+# PyMySQL need to install through pip package manager so install pip through dnf linux package manager
 - name: Install Python pip
   become: true
   ansible.builtin.dnf:
@@ -28,8 +28,9 @@
 # we installed community.mysql ansible tool in control node 
 # It has modules which are used to create database, database users
 # community.mysql needed python database driver which is pymysql to communicate with mariadb
-- name: Install PyMySQL   
+- name: Install PyMySQL
   become: true
-  ansible.builtin.dnf:
-    name: python3-PyMySQL
+  ansible.builtin.pip:
+    name: PyMySQL
     state: present
+    executable: pip3
