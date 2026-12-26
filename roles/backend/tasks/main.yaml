@@ -3,3 +3,17 @@
   ansible.builtin.dnf :
     name : python3
     state : present
+
+
+- name: Install Python pip
+  become: true
+  ansible.builtin.dnf:
+    name: python3-pip
+    state: present
+
+- name: Install PyMySQL
+  become: true
+  ansible.builtin.pip:
+    name: PyMySQL
+    state: present
+    executable: pip3
