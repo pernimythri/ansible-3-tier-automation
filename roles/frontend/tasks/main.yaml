@@ -9,3 +9,19 @@
     name : nginx 
     state : started
     enabled : true
+
+
+- name: Configure Nginx reverse proxy
+  become: true
+  ansible.builtin.copy:
+    dest: /etc/nginx/conf.d/myapp.conf
+    mode: '0644'
+    content: |
+      server {
+          listen 80;
+
+          location / {
+              proxy_pass http://10.0.2.134:8080;
+          }
+      }
+  notify: Restart Nginx
