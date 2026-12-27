@@ -1,0 +1,62 @@
+- name: Deploy Python Application
+  hosts: _ansible_prod_backend
+  become: true
+
+  tasks:
+    - name: Create application directory
+      ansible.builtin.file:
+        path: /opt/app
+        state: directory
+        mode: '755'
+
+    - name: Copy application files
+      ansible.builtin.copy:
+        src: "{{ playbook_dir }}/../app/"
+        # playbook_dir refers to the playbooks directory
+        # ../ goes one level back to the project root , because currently while running we are in playbooks/deploy-app.yaml
+        # app/ selects our application source directory
+        dest: /opt/app/
+        mode: '644'
+
+     # Create Python virtual environment
+    - name: Create application virtual environment
+      ansible.builtin.command:
+        cmd: python3 -m venv /opt/app/venv
+        creates: /opt/app/venv/bin/python
+
+
+    # whatever application dependencies there it installs automatically
+    # if u want any new dependency just add in requirements.txt 
+    # Install application dependencies
+    - name: Install application dependencies
+      ansible.builtin.pip:
+        requirements: /opt/app/requirements.txt
+        virtualenv: /opt/app/venv
+   
+
+    #  Create systemd service
+    - name: Create application service
+      ansible.builtin.copy:
+        dest: /etc/systemd/system/myapp.service
+        mode: '0644'
+        content: |
+          [Unit]
+          Description=My Python Flask Application
+          After=network.target
+
+          [Service]
+          User=ec2-user
+          WorkingDirectory=/opt/app
+          ExecStart=/opt/app/venv/bin/python /opt/app/app.py
+          Restart=always
+
+          [Install]
+          WantedBy=multi-user.target
+
+    #  Start and enable application
+    - name: Start and enable application service
+      ansible.builtin.systemd:
+        name: myapp
+        state: started
+        enabled: true
+        daemon_reload: true
