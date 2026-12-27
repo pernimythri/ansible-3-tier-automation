@@ -1,6 +1,12 @@
 - name: Deploy Python Application
   hosts: _ansible_prod_backend
   become: true
+   
+  vars_files: 
+  # flask need env variables from database so we have to give credentials location
+  # Load database credentials from Ansible Vault
+  # so Ansible can pass them to the Flask application as environment variables.  
+    - ../inventory/group_vars/_ansible_prod_database/vault.yaml
 
   tasks:
     - name: Create application directory
@@ -24,7 +30,33 @@
         cmd: python3 -m venv /opt/app/venv
         creates: /opt/app/venv/bin/python
 
+    - name: Create application configuration directory
+      ansible.builtin.file:
+        path: /etc/myapp
+        state: directory
+        owner: root
+        group: root
+        mode: '0700'
 
+    - name: Create application environment file
+      ansible.builtin.copy:
+        dest: /etc/myapp/myapp.env
+        owner: root
+        group: root
+        mode: '0600'
+        content: |
+          DB_HOST=10.0.2.47
+          DB_USER={{ db_app_user }}
+          DB_PASSWORD={{ db_app_password }}
+          DB_NAME=myapp_db
+      no_log: true   
+      notify: Restart Flask   # handler there at end of all tasks
+      # Suppose you change the database password in Vault and run deployment again.
+      # Ansible updates myapp.env, but Flask must restart to receive the new environment variables so we restart at that time.
+
+
+
+    
     # whatever application dependencies there it installs automatically
     # if u want any new dependency just add in requirements.txt 
     # Install application dependencies
@@ -47,6 +79,7 @@
           [Service]
           User=ec2-user
           WorkingDirectory=/opt/app
+          EnvironmentFile=/etc/myapp/myapp.env
           ExecStart=/opt/app/venv/bin/python /opt/app/app.py
           Restart=always
 
@@ -59,4 +92,11 @@
         name: myapp
         state: started
         enabled: true
+        daemon_reload: true
+
+  handlers:
+    - name: Restart Flask
+      ansible.builtin.systemd:
+        name: myapp
+        state: restarted
         daemon_reload: true
