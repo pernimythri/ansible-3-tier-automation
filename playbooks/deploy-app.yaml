@@ -2,11 +2,14 @@
   hosts: _ansible_prod_backend
   become: true
    
-  vars_files: 
+   
   # flask need env variables from database so we have to give credentials location
   # Load database credentials from Ansible Vault
-  # so Ansible can pass them to the Flask application as environment variables.  
-    - ../inventory/group_vars/_ansible_prod_database/vault.yaml
+  # so Ansible can pass them to the Flask application as environment variables.
+# vars_files:  
+   # - ../inventory/group_vars/_ansible_prod_database/vault.yaml
+  vars :
+    db_secret: "{{ lookup('amazon.aws.secretsmanager_secret', 'ansible/secrets/userlogin', region='us-east-1') | from_json }}"
 
   tasks:
     - name: Create application directory
@@ -46,8 +49,8 @@
         mode: '0600'
         content: |
           DB_HOST=10.0.2.47
-          DB_USER={{ db_app_user }}
-          DB_PASSWORD={{ db_app_password }}
+          DB_USER={{ db_secret.username }}
+          DB_PASSWORD={{ db_secret.password }}
           DB_NAME=myapp_db
       no_log: true   
       notify: Restart Flask   # handler there at end of all tasks
