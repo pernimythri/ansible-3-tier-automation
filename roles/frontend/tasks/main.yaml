@@ -21,7 +21,7 @@
           listen 80;
 
           location / {
-              proxy_pass http://10.0.2.134:8080;
+            proxy_pass http://{{ hostvars[groups['_ansible_prod_backend'][0]].ansible_host }}:8080;
           }
       }
   notify: Restart Nginx

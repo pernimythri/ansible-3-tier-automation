@@ -10,7 +10,7 @@
   tasks:
     - name: Test MariaDB authentication
       community.mysql.mysql_query:
-        login_host: 10.0.2.47
+        login_host: "{{ hostvars[groups['_ansible_prod_database'][0]].ansible_host }}"
         login_port: 3306
         login_user: "{{ db_secret.username }}"
         login_password: "{{ db_secret.password }}"
