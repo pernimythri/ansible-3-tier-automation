@@ -34,7 +34,7 @@
     name: PyMySQL
     state: present
     executable: pip3
-
+    
 - name: Create application database
   become: true
   ansible.mysql.mysql_db:
