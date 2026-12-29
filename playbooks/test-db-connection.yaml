@@ -16,4 +16,4 @@
         login_password: "{{ db_secret.password }}"
         login_db: myapp_db
         query: SELECT 1;
-      no_log: true # hide sensitive task output like user credentials
+       # hide sensitive task output like user credentials
